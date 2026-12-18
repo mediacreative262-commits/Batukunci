@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fc">
+<meta name="description" content="Kalkulator simulasi nilai Tuton, UAS, nilai akhir, dan IPS semester Universitas Terbuka.">
+<title>Kalkulator Nilai UT — Batu Kunci</title>
+<link rel="stylesheet" href="kalkulator-nilai-ut.css?v=34.0">
+<style>
+*{box-sizing:border-box}html{background:#f3f6fc}body{margin:0;padding:0 0 max(20px,env(safe-area-inset-bottom));background:#f3f6fc;color:#172033;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.ut-standalone-header{padding:clamp(22px,5vw,38px) 16px 34px;background:linear-gradient(120deg,#102b78,#1746a2);color:#fff}.ut-standalone-header>div,.ut-standalone-main{width:min(100% - 24px,980px);margin-inline:auto}.ut-standalone-header span{color:#ffd21f;font-size:11px;font-weight:900;letter-spacing:.15em}.ut-standalone-header h1{margin:7px 0;font-size:clamp(26px,6vw,42px);line-height:1.08;letter-spacing:-.04em}.ut-standalone-header p{max-width:660px;margin:0;color:#e1eaff;font-size:14px;line-height:1.55}.ut-standalone-main{margin-top:-17px}.ut-standalone-main .ut-calc-intro{display:none}@media(max-width:600px){.ut-standalone-header{padding-top:26px}.ut-standalone-main{width:calc(100% - 20px)}}
+</style>
+</head>
+<body>
+<header class="ut-standalone-header"><div><span>BATU KUNCI · AKADEMIK</span><h1>Kalkulator Nilai UT</h1><p>Hitung nilai Tuton, UAS, nilai akhir, nilai huruf, dan IPS semester. Semua perhitungan dilakukan langsung di perangkat.</p></div></header>
+<main class="ut-standalone-main"><div class="ut-calculator" data-ut-calculator>
+  <div class="ut-calc-intro">
+    <div><span class="ut-calc-eyebrow">KALKULATOR AKADEMIK</span><h3>Kalkulator Nilai UT</h3><p>Hitung nilai Tuton, UAS, nilai akhir, nilai huruf, dan IPS semester.</p></div>
+    <span class="ut-calc-mark" aria-hidden="true">Σ</span>
+  </div>
+  <section class="ut-panel">
+    <h4>1. Patokan perhitungan</h4>
+    <p class="ut-hint">Mata kuliah biasa: Tuton 30% + UAS 70%. Mata kuliah berpraktikum: Tuton 60% + UAS 40%. Nilai UAS dihitung dari jumlah jawaban benar dibagi jumlah soal, lalu dikali 100.</p>
+    <div class="ut-note"><strong>Aturan khusus sesuai infografik:</strong> jika nilai UAS di bawah 30, Tuton tidak membantu. Jika nilai UAS lebih tinggi daripada nilai Tuton, nilai akhir memakai nilai UAS saja. Kalkulator menerapkan aturan tersebut sebagai simulasi.</div>
+  </section>
+  <section class="ut-panel">
+    <div class="ut-panel-heading"><h4>2. Data mata kuliah</h4><button class="ut-button ut-button-primary" type="button" data-ut-add>＋ Tambah mata kuliah</button></div>
+    <div class="ut-courses" data-ut-courses></div>
+  </section>
+  <section class="ut-panel">
+    <h4>3. Rekap IPS semester</h4>
+    <div class="ut-summary">
+      <div class="ut-metric"><span>Total SKS</span><strong data-ut-total-sks>0</strong></div>
+      <div class="ut-metric"><span>Total nilai mutu</span><strong data-ut-total-mutu>0,00</strong></div>
+      <div class="ut-metric"><span>IPS sementara</span><strong data-ut-ips>0,00</strong></div>
+    </div>
+    <p class="ut-hint" data-ut-summary-hint>Isi data mata kuliah untuk melihat hasil perhitungan.</p>
+    <div class="ut-table-wrap"><table class="ut-table"><thead><tr><th>Mata kuliah</th><th>SKS</th><th>Nilai akhir</th><th>Huruf</th><th>Mutu</th></tr></thead><tbody data-ut-summary-rows><tr><td colspan="5">Belum ada data.</td></tr></tbody></table></div>
+  </section>
+  <section class="ut-panel">
+    <h4>4. Konversi nilai akhir dari infografik</h4>
+    <div class="ut-table-wrap"><table class="ut-table"><thead><tr><th>Nilai akhir</th><th>Nilai huruf</th><th>Bobot mutu</th></tr></thead><tbody>
+      <tr><td>70–100</td><td>A</td><td>4,0</td></tr><tr><td>65–kurang dari 70</td><td>A-</td><td>3,5</td></tr><tr><td>60–kurang dari 65</td><td>B</td><td>3,0</td></tr><tr><td>50–kurang dari 60</td><td>B-</td><td>2,5</td></tr><tr><td>45–kurang dari 50</td><td>C</td><td>2,0</td></tr><tr><td>40–kurang dari 45</td><td>C-</td><td>1,5</td></tr><tr><td>30–kurang dari 40</td><td>D</td><td>1,0</td></tr><tr><td>Di bawah 30</td><td>E</td><td>0,0</td></tr>
+    </tbody></table></div>
+    <p class="ut-hint">Nilai resmi tetap mengikuti hasil yang ditetapkan UT di LKAM. Kalkulator ini merupakan simulasi berdasarkan patokan yang digunakan.</p>
+  </section>
+  <p class="ut-calc-disclaimer">Kalkulator estimasi pribadi · Data dihitung langsung di perangkat dan tidak dikirim ke server.</p>
+</div></main>
+<script src="kalkulator-nilai-ut.js?v=34.0" defer></script>
+</body>
+</html>
