@@ -103,3 +103,23 @@
 @media (prefers-reduced-motion:reduce) {
   .bk-spotlight-photo,.bk-spotlight-copy,.bk-spotlight-photo-fallback,.bk-spotlight-controls button { transition:none !important; }
 }
+
+
+/* Portrait headroom: allow only a small, controlled portrait overhang above
+   the Spotlight card. The background and rounded card remain visually framed. */
+.bk-spotlight-card {
+  overflow: visible;
+}
+.bk-spotlight-card .bk-spotlight-photo-stage {
+  overflow: visible;
+}
+.bk-spotlight-card .bk-spotlight-photo {
+  height: calc(100% + 10px);
+  bottom: -2%;
+}
+@media (max-width:760px) {
+  .bk-spotlight-card .bk-spotlight-photo {
+    height: calc(100% + 12px);
+    bottom: -2%;
+  }
+}
