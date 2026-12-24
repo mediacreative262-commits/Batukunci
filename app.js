@@ -35,7 +35,7 @@ let activeVoiceMode = null;
    otomatis kasih tau minta pake cara manual dulu, gak bikin error. */
 // Firebase Cloud Messaging Web Push. Isi VAPID key dari Firebase Console > Project settings > Cloud Messaging > Web configuration.
 // Tanpa VAPID key, prompt browser tetap bisa dipakai untuk notifikasi saat web aktif, tetapi push saat web ditutup belum bisa didaftarkan.
-const FCM_VAPID_KEY = ""; // Isi dari Firebase Console > Cloud Messaging > Web Push certificates jika getToken meminta VAPID key.
+const FCM_VAPID_KEY = "BOM08VK7FrQVnFnW0_pKt4ctyA38QX0clPn3ss4GOKkP_rHLPXKV_i7cYGBStvVAgBeNHYohu8YzuNo1b9SprLg"; // Isi dari Firebase Console > Cloud Messaging > Web Push certificates jika getToken meminta VAPID key.
 let bkMessaging = null;
 let bkMessagingRegistration = null;
 let bkMessagingForegroundBound = false;
