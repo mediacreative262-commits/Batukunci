@@ -1,0 +1,82 @@
+/* Responsive, scoped UT calculator. No global element selectors. */
+.ut-calculator{--ut-navy:#102b78;--ut-blue:#1746a2;--ut-yellow:#ffd21f;--ut-bg:#f3f6fc;--ut-ink:#172033;--ut-muted:#64708a;--ut-line:#dce3f0;--ut-green:#087f5b;--ut-red:#c0392b;width:100%;min-width:0;color:var(--ut-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;}
+.ut-calculator,.ut-calculator *{box-sizing:border-box;}
+.ut-calc-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;margin-bottom:14px;border:1px solid var(--ut-line);border-radius:18px;background:linear-gradient(125deg,#eef3ff,#f7f9ff);}
+.ut-calc-eyebrow{display:block;color:var(--ut-blue);font-size:10px;font-weight:900;letter-spacing:.14em;}
+.ut-calc-intro h3{margin:5px 0 3px;color:var(--ut-navy);font-size:clamp(20px,3vw,27px);line-height:1.15;letter-spacing:-.035em;}
+.ut-calc-intro p{margin:0;color:#53617b;font-size:13px;line-height:1.5;}
+.ut-calc-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:#fff;color:var(--ut-blue);font-size:24px;font-weight:900;box-shadow:0 4px 15px #142f6612;}
+.ut-panel{min-width:0;margin:0 0 13px;padding:17px;border:1px solid var(--ut-line);border-radius:16px;background:#fff;box-shadow:0 5px 20px #122b6409;}
+.ut-panel h4{margin:0 0 12px;color:var(--ut-navy);font-size:15px;font-weight:850;line-height:1.35;}
+.ut-hint{margin:9px 0 0;color:var(--ut-muted);font-size:12px;line-height:1.55;}
+.ut-note{margin-top:11px;padding:11px 12px;border-left:4px solid var(--ut-yellow);border-radius:8px;background:#fff9df;color:#594a17;font-size:12px;line-height:1.55;}
+.ut-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px;}
+.ut-panel-heading h4{margin:0;}
+.ut-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:0;border-radius:10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation;}
+.ut-button-primary{background:var(--ut-navy);color:#fff;}
+.ut-button-danger{background:#fff0ee;color:var(--ut-red);}
+.ut-button:focus-visible,.ut-calculator input:focus-visible,.ut-calculator select:focus-visible{outline:3px solid #1746a244;outline-offset:2px;}
+.ut-courses{display:grid;gap:11px;}
+.ut-course{min-width:0;padding:14px;border:1px solid var(--ut-line);border-radius:14px;background:#fbfcff;}
+.ut-course-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+.ut-course-head strong{color:var(--ut-navy);font-size:13px;}
+.ut-course-actions{display:flex;align-items:center;gap:7px;}
+.ut-grade-pill{display:inline-flex;align-items:center;justify-content:center;min-width:35px;padding:4px 8px;border-radius:30px;background:#e7f7f1;color:var(--ut-green);font-size:11px;font-weight:900;}
+.ut-grade-pill.warn{background:#fff4dc;color:#936000;}.ut-grade-pill.bad{background:#fff0ee;color:var(--ut-red);}
+.ut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+.ut-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.ut-field label{color:#53617b;font-size:11px;font-weight:800;line-height:1.35;}
+.ut-calculator input,.ut-calculator select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:10px 11px;border:1px solid #cbd5e5;border-radius:10px;background:#fff;color:var(--ut-ink);font:inherit;font-size:16px;line-height:1.25;}
+.ut-calculator select{padding-right:26px;}
+.ut-calculator input:focus,.ut-calculator select:focus{outline:3px solid #1746a21c;border-color:var(--ut-blue);}
+.ut-field-wide{margin-top:12px;}
+.ut-result{margin-top:12px;padding:11px 12px;border:1px solid #dbe5ff;border-radius:12px;background:#f5f8ff;}
+.ut-result-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:4px 0;color:#39445a;font-size:12px;line-height:1.4;}
+.ut-result-row b{flex:0 0 auto;max-width:55%;color:#172033;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.ut-result-reason{margin-top:7px;color:#64708a;font-size:11px;line-height:1.5;}
+.ut-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.ut-metric{min-width:0;padding:12px;border:1px solid var(--ut-line);border-radius:12px;background:#f6f8fd;}
+.ut-metric span{display:block;color:var(--ut-muted);font-size:11px;font-weight:700;line-height:1.3;}
+.ut-metric strong{display:block;margin-top:5px;color:var(--ut-navy);font-size:clamp(19px,3vw,24px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.ut-table-wrap{width:100%;max-width:100%;margin-top:9px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--ut-line);border-radius:10px;}
+.ut-table{width:100%;min-width:490px;border-collapse:collapse;background:#fff;font-size:12px;}
+.ut-table th,.ut-table td{padding:9px 10px;border-bottom:1px solid var(--ut-line);text-align:left;white-space:normal;}
+.ut-table th{color:var(--ut-muted);font-size:10px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;background:#f7f9fd;}
+.ut-table tr:last-child td{border-bottom:0;}
+.ut-calc-disclaimer{margin:12px 2px 2px;color:var(--ut-muted);font-size:11px;text-align:center;line-height:1.5;}
+@media(max-width:680px){.ut-calc-intro{padding:16px;border-radius:15px;}.ut-panel{padding:13px;border-radius:14px;}.ut-grid{grid-template-columns:1fr;gap:10px;}.ut-summary{grid-template-columns:repeat(2,minmax(0,1fr));}.ut-metric:last-child{grid-column:1/-1;}.ut-panel-heading{align-items:stretch;}.ut-panel-heading .ut-button{width:100%;}.ut-course{padding:12px;}}
+@media(max-width:360px){.ut-calc-intro{align-items:flex-start;}.ut-calc-mark{flex-basis:40px;width:40px;height:40px;}.ut-course-head{align-items:flex-start;}.ut-course-actions{gap:5px;}.ut-button{padding-inline:10px;font-size:11px;}.ut-result-row{font-size:11px;}}
+@media(prefers-reduced-motion:reduce){.ut-calculator *{scroll-behavior:auto!important;}}
+
+
+
+/* Batu Kunci Public View dark theme: calculator surfaces follow the surrounding purple UI. */
+html[data-theme="dark"] body.view-body .ut-calculator{--ut-navy:#e7d9f3;--ut-blue:#c18be7;--ut-bg:#17101f;--ut-ink:#f5effa;--ut-muted:#b8a9c5;--ut-line:#44344f;--ut-green:#77d7ae;--ut-red:#ff8f91;color:var(--ut-ink)}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-calc-intro{background:linear-gradient(125deg,#21162c,#2a1a37)!important;border-color:#4a3558!important;color:#f5effa!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-calc-intro h3,html[data-theme="dark"] body.view-body .ut-calculator .ut-panel h4,html[data-theme="dark"] body.view-body .ut-calculator .ut-course-head strong{color:#f3e8fb!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-calc-eyebrow{color:#c18be7!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-calc-intro p{color:#c7b9d0!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-calc-mark{background:#382348!important;color:#e4c8fb!important;box-shadow:none!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-panel,html[data-theme="dark"] body.view-body .ut-calculator .ut-course{background:#1d1725!important;color:#f5effa!important;border-color:#44344f!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-note{background:#332b20!important;color:#f2dda0!important;border-left-color:#d4b44a!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-field label{color:#c8bad2!important}
+html[data-theme="dark"] body.view-body .ut-calculator input,html[data-theme="dark"] body.view-body .ut-calculator select{background:#17111e!important;color:#f5effa!important;border:1px solid #51405d!important;color-scheme:dark;box-shadow:none!important}
+html[data-theme="dark"] body.view-body .ut-calculator input::placeholder{color:#9687a1!important}
+html[data-theme="dark"] body.view-body .ut-calculator input:focus,html[data-theme="dark"] body.view-body .ut-calculator select:focus{border-color:#b87ad1!important;outline:3px solid rgba(184,122,209,.2)!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-button-primary{background:#70219a!important;color:#fff!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-button-danger{background:#482a32!important;color:#ffb2b2!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-grade-pill{background:#1d493c!important;color:#91e3c2!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-grade-pill.warn{background:#4a3b20!important;color:#f3d58c!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-grade-pill.bad{background:#4b2930!important;color:#ffaaaa!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-result{background:#21182b!important;border-color:#49365a!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-result-row{color:#d8cce0!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-result-row b{color:#fff!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-result-reason{color:#b6a7c1!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-metric{background:#211a2a!important;border-color:#44344f!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-metric span{color:#b9a9c5!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-metric strong{color:#f2e6fb!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-table-wrap{border-color:#44344f!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-table{background:#1d1725!important;color:#eadff0!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-table th{background:#2a2033!important;color:#c4b3cf!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-table td{border-color:#3e3048!important;color:#e5d9ec!important}
+html[data-theme="dark"] body.view-body .ut-calculator .ut-calc-disclaimer{color:#a998b4!important}
