@@ -1,0 +1,10 @@
+Tambahkan blok berikut DI DALAM match /projects/{projectId} pada Firestore Rules yang sedang aktif.
+Jangan menambahkannya di luar blok projects.
+
+      // Creative Studio: assets and shared timeline clips.
+      match /studioAssets/{assetId} {
+        allow read, create, update, delete: if activeAccount();
+      }
+      match /studioClips/{clipId} {
+        allow read, create, update, delete: if activeAccount();
+      }
