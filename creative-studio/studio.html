@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="Creative Studio Batu Kunci — workspace editing kolaboratif untuk project Media Creative.">
+  <title>Creative Studio · Batu Kunci</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css?v=3.0">
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="studio-core.js?v=3.0" defer></script>
+  <script src="asset-library.js?v=3.0" defer></script>
+  <script src="editor-engine.js?v=1.0" defer></script>
+  <script src="collaboration.js?v=1.0" defer></script>
+  <script src="timeline.js?v=3.0" defer></script>
+  <script src="studio.js?v=3.0" defer></script>
+</head>
+<body>
+  <div class="studio-noise" aria-hidden="true"></div>
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-mark"><i data-lucide="clapperboard"></i></div>
+    <p class="eyebrow">BATU KUNCI · MEDIA CREATIVE</p>
+    <h1>Menyiapkan Creative Studio</h1>
+    <p id="boot-message">Memeriksa sesi dan menghubungkan project…</p>
+    <div class="boot-loader"><span></span></div>
+  </div>
+
+  <section id="project-picker" class="project-picker" hidden>
+    <a class="brand-lockup picker-brand" href="../app.html"><span class="brand-mark"><i data-lucide="clapperboard"></i></span><span><b>BATU KUNCI</b><small>CREATIVE STUDIO</small></span></a>
+    <div class="picker-heading"><span class="eyebrow">MEDIA CREATIVE · SHARED WORKSPACE</span><h1>Pilih project untuk mulai mengedit.</h1><p>Setiap project memiliki Asset Library dan satu timeline bersama untuk seluruh anggota.</p></div>
+    <div id="project-picker-grid" class="project-picker-grid"><div class="empty-state">Memuat project…</div></div>
+    <a class="picker-back" href="../app.html"><i data-lucide="arrow-left"></i> Kembali ke Batu Kunci</a>
+  </section>
+
+  <main id="studio-app" class="studio-app" hidden>
+    <header class="studio-topbar">
+      <a class="brand-lockup" href="../app.html" aria-label="Kembali ke Batu Kunci">
+        <span class="brand-mark"><i data-lucide="clapperboard"></i></span>
+        <span><b>BATU KUNCI</b><small>CREATIVE STUDIO</small></span>
+      </a>
+      <div class="topbar-project">
+        <span class="live-dot"></span>
+        <div><small>PROJECT WORKSPACE</small><strong id="project-title">Memuat project…</strong></div>
+      </div>
+      <div class="topbar-user">
+        <div class="collab-indicator"><span class="live-dot"></span><span id="collaboration-status">Menghubungkan…</span></div><div id="collaboration-avatars" class="collaboration-avatars" aria-label="Anggota aktif"></div>
+        <div class="user-chip"><span id="user-avatar">BK</span><b id="user-name">Anggota</b></div>
+        <a class="exit-button" href="../app.html"><i data-lucide="arrow-left"></i><span>Batu Kunci</span></a>
+      </div>
+    </header>
+
+    <section class="project-heading">
+      <div>
+        <div class="heading-kicker"><span>WORKSPACE / VIDEO EDITING</span><span id="project-deadline"></span></div>
+        <h1 id="project-heading-title">Creative Studio</h1>
+        <p id="project-brief">Ruang kerja bersama untuk menyusun aset dan timeline project.</p>
+        <div id="project-meta" class="project-meta"></div>
+      </div>
+      <div class="stage-pill"><span>COLLABORATIVE EDITOR</span><b>Shared timeline · Local playback</b></div>
+    </section>
+
+    <section class="studio-layout">
+      <aside class="asset-panel panel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">PROJECT FILES</span><h2>Asset Library</h2></div>
+          <span id="asset-count" class="count-pill">0 aset</span>
+        </div>
+        <div class="asset-quick-tools">
+          <button type="button" id="add-text-clip" class="button-secondary"><i data-lucide="type"></i> Tambah teks</button>
+          <button type="button" id="add-track-note" class="button-secondary" title="Buat audio/text title layer"><i data-lucide="layers-2"></i> Layer teks</button>
+        </div>
+        <div class="upload-box">
+          <div class="upload-box-icon"><i data-lucide="cloud-upload"></i></div>
+          <strong>Tambahkan aset</strong>
+          <p>Footage, gambar, audio, PDF, atau arsip.</p>
+          <label for="drive-account-select">Simpan ke Drive</label>
+          <select id="drive-account-select" class="dark-select"><option value="">Memuat akun Drive…</option></select>
+          <button id="upload-assets-button" type="button" class="button-primary"><i data-lucide="upload"></i> Upload aset</button>
+          <small id="drive-account-hint" class="upload-hint">Mengambil folder Drive yang tersedia…</small>
+          <input id="asset-file-input" type="file" accept="image/*,video/*,audio/*,.pdf,.zip,.rar,.7z" hidden>
+          <div id="upload-progress-wrap" class="upload-progress" hidden>
+            <div><span>UPLOAD PROGRESS</span><b id="upload-progress-label">0%</b></div>
+            <div class="progress-track"><span id="upload-progress-bar"></span></div>
+          </div>
+          <p id="upload-status" class="upload-status" aria-live="polite"></p>
+        </div>
+        <div class="asset-filters" role="group" aria-label="Filter aset">
+          <button type="button" data-asset-filter="all" class="active">Semua</button>
+          <button type="button" data-asset-filter="video">Video</button>
+          <button type="button" data-asset-filter="image">Gambar</button>
+          <button type="button" data-asset-filter="audio">Audio</button>
+        </div>
+        <div id="asset-grid" class="asset-grid">
+          <div class="empty-state"><i data-lucide="folder-open"></i><strong>Memuat aset…</strong><span>Daftar aset project akan muncul di sini.</span></div>
+        </div>
+      </aside>
+
+      <section class="editor-column">
+        <section class="preview-panel panel">
+          <div class="panel-heading preview-heading">
+            <div><span class="section-kicker">CANVAS PREVIEW</span><h2 id="preview-title">Belum ada klip dipilih</h2></div>
+            <span class="local-badge"><i data-lucide="monitor"></i> Preview lokal</span>
+          </div>
+          <div id="preview-content" class="preview-content">
+            <div class="preview-placeholder"><div><i data-lucide="clapperboard"></i><strong>Workspace siap</strong><span>Pilih aset untuk preview, lalu tambahkan ke timeline bersama.</span></div></div>
+          </div>
+          <div class="transport-bar">
+            <button id="transport-start" type="button" title="Ke awal"><i data-lucide="skip-back"></i></button>
+            <button id="transport-play" type="button" class="transport-play" title="Putar"><i data-lucide="play"></i></button>
+            <button id="transport-stop" type="button" title="Stop"><i data-lucide="square"></i></button>
+            <span id="transport-time" class="transport-time">00:00.0 / 00:00.0</span>
+            <span class="transport-hint">PLAYBACK LOKAL</span>
+          </div>
+          <div class="preview-footnote"><i data-lucide="info"></i><span>Preview dan playhead lokal di perangkat masing-masing. Editing timeline, klip, teks, dan properti dibagikan secara real-time.</span></div>
+        </section>
+
+        <section class="timeline-panel panel">
+          <div class="timeline-toolbar">
+            <div><span class="section-kicker">SHARED EDIT SPACE</span><h2>Project Timeline</h2><p id="timeline-clip-count">0 klip · 7 track</p></div>
+            <div class="timeline-tools">
+              <label class="zoom-control"><i data-lucide="zoom-in"></i><span>Zoom</span><input id="timeline-zoom" type="range" min="0.5" max="2.5" step="0.1" value="1"></label>
+              <span class="sync-pill"><i data-lucide="radio-tower"></i> Live sync</span>
+            </div>
+          </div>
+          <div class="timeline-actionbar">
+            <button id="split-clip-button" type="button" class="tool-button" disabled><i data-lucide="scissors"></i> Split at playhead</button>
+            <button id="duplicate-clip-button" type="button" class="tool-button" disabled><i data-lucide="copy"></i> Duplicate</button>
+            <button id="undo-clip-button" type="button" class="tool-button" disabled><i data-lucide="undo-2"></i> Undo</button>
+            <button id="redo-clip-button" type="button" class="tool-button" disabled><i data-lucide="redo-2"></i> Redo</button>
+            <span class="timeline-action-hint">Drag klip untuk memindahkan antar-track</span>
+          </div>
+          <div id="timeline-notice" class="timeline-notice" hidden></div>
+          <div class="timeline-scroll">
+            <div id="timeline-stage" class="timeline-stage">
+              <div class="timeline-ruler-wrap"><div class="timeline-track-label ruler-label">TIME</div><div id="timeline-ruler" class="timeline-ruler"></div></div>
+              <div class="playhead-line" aria-hidden="true"></div>
+              <div class="timeline-track-area">
+                <div id="timeline-tracks" class="timeline-tracks"></div>
+              </div>
+            </div>
+          </div>
+          <div class="playhead-control">
+            <div><span class="playhead-dot"></span><span>PLAYHEAD</span><strong id="playhead-time">00:00</strong><small>lokal</small></div>
+            <input id="playhead-range" type="range" min="0" max="60" step="0.1" value="0" aria-label="Posisi playhead lokal">
+          </div>
+        </section>
+      </section>
+
+      <aside class="inspector-panel panel">
+        <div class="panel-heading"><div><span class="section-kicker">CLIP SETTINGS</span><h2>Inspector</h2></div><i data-lucide="sliders-horizontal" class="heading-icon"></i></div>
+        <div id="inspector-empty" class="inspector-empty"><i data-lucide="mouse-pointer-click"></i><strong>Pilih klip di timeline</strong><span>Pengaturan klip akan tampil di sini.</span></div>
+        <form id="clip-inspector-form" class="inspector-form" hidden>
+          <div class="field"><label for="clip-name">Nama klip</label><input id="clip-name" type="text" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="clip-track">Track</label><select id="clip-track" class="dark-select"></select></div>
+          <div class="field-grid">
+            <div class="field"><label for="clip-start">Posisi mulai (detik)</label><input id="clip-start" type="number" min="0" max="86400" step="0.1"></div>
+            <div class="field"><label for="clip-duration">Durasi (detik)</label><input id="clip-duration" type="number" min="0.1" max="3600" step="0.1"></div>
+          </div>
+          <div id="text-clip-fields" class="inspector-subsection" hidden>
+            <div class="field"><label for="clip-text-content">Isi teks</label><textarea id="clip-text-content" rows="3" maxlength="500" placeholder="Tulis judul atau caption…"></textarea></div>
+            <div class="field-grid">
+              <div class="field"><label for="clip-font-family">Font</label><select id="clip-font-family" class="dark-select"><option>DM Sans</option><option>Manrope</option><option>Space Grotesk</option><option>Georgia</option><option>Arial</option><option>Impact</option></select></div>
+              <div class="field"><label for="clip-font-size">Ukuran</label><input id="clip-font-size" type="number" min="8" max="160" step="1"></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="clip-text-color">Warna teks</label><input id="clip-text-color" type="color" value="#ffffff"></div>
+              <div class="field"><label for="clip-text-bg">Latar teks</label><select id="clip-text-bg" class="dark-select"><option value="transparent">Transparan</option><option value="rgba(0,0,0,.55)">Hitam lembut</option><option value="rgba(255,255,255,.22)">Putih lembut</option></select></div>
+            </div>
+          </div>
+          <div class="inspector-subsection">
+            <div class="field-grid">
+              <div class="field"><label for="clip-source-in">Source in (detik)</label><input id="clip-source-in" type="number" min="0" max="86400" step="0.1"></div>
+              <div class="field"><label for="clip-speed">Kecepatan</label><select id="clip-speed" class="dark-select"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+            </div>
+            <div class="field"><label for="clip-scale">Scale <output id="clip-scale-value">100%</output></label><input id="clip-scale" type="range" min="0.1" max="3" step="0.05" value="1"></div>
+            <div class="field-grid">
+              <div class="field"><label for="clip-position-x">Posisi X</label><input id="clip-position-x" type="number" min="-100" max="100" step="1"></div>
+              <div class="field"><label for="clip-position-y">Posisi Y</label><input id="clip-position-y" type="number" min="-100" max="100" step="1"></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="clip-rotation">Rotasi (°)</label><input id="clip-rotation" type="number" min="-180" max="180" step="1"></div>
+              <div class="field"><label for="clip-opacity">Opacity <output id="clip-opacity-value">100%</output></label><input id="clip-opacity" type="range" min="0" max="1" step="0.05" value="1"></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="clip-volume">Volume <output id="clip-volume-value">100%</output></label><input id="clip-volume" type="range" min="0" max="1" step="0.05" value="1"></div>
+              <div class="field"><label for="clip-filter">Filter</label><select id="clip-filter" class="dark-select"><option value="none">Original</option><option value="cinematic">Cinematic</option><option value="mono">Monochrome</option><option value="sepia">Sepia</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="vivid">Vivid</option></select></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="clip-transition-in">Masuk</label><select id="clip-transition-in" class="dark-select"><option value="none">None</option><option value="fade">Fade in</option></select></div>
+              <div class="field"><label for="clip-transition-out">Keluar</label><select id="clip-transition-out" class="dark-select"><option value="none">None</option><option value="fade">Fade out</option></select></div>
+            </div>
+          </div>
+          <p class="inspector-help">Properti klip, teks, transform, filter, dan audio disimpan ke timeline bersama. Preview diproses lokal di browser tiap anggota.</p>
+          <small id="clip-version" class="clip-version"></small>
+          <button id="save-clip-button" class="button-primary full-width" type="button">Simpan perubahan</button>
+          <button id="delete-clip-button" class="button-danger full-width" type="button"><i data-lucide="trash-2"></i> Hapus dari timeline</button>
+        </form>
+        <div class="inspector-divider"></div>
+        <div class="collab-note"><i data-lucide="users"></i><div><strong>One shared timeline</strong><p>Perubahan klip disinkronkan ke anggota yang membuka project ini. Edit dua klip berbeda bisa berjalan bersamaan.</p></div></div>
+      </aside>
+    </section>
+
+    <footer class="studio-footer"><span>BATU KUNCI · CREATIVE STUDIO</span><span>Stage 2 · Collaborative Editing Foundation</span></footer>
+  </main>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => window.lucide?.createIcons?.());
+  </script>
+</body>
+</html>
