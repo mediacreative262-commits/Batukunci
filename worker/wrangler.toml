@@ -1,0 +1,7 @@
+name = "batukunci-private-media-stream"
+main = "stream-proxy.js"
+compatibility_date = "2026-12-27"
+
+[vars]
+# Set APPS_SCRIPT_URL in Cloudflare Worker settings as a secret/variable.
+# Set UPLOAD_SECRET as a secret with: npx wrangler secret put UPLOAD_SECRET
